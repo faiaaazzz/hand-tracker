@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project prototype 1.341.26 created by DEV Faiaaazzz</title>
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- MediaPipe Hands & Camera CDNs -->
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/camera_utils/camera_utils.js" crossorigin="anonymous"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@mediapipe/hands/hands.js" crossorigin="anonymous"></script>
+</head>
+<body>
+
+  <!-- Fullscreen Particle Swarm Canvas -->
+  <canvas id="particle-canvas"></canvas>
+
+  <!-- Webcam Video Background -->
+  <video id="webcam" autoplay playsinline muted></video>
+
+  <!-- Top-Left Floating Info Button -->
+  <button id="info-btn" class="floating-btn" title="How to Use">?</button>
+
+  <!-- Top-Right Active Gesture Overlay -->
+  <div id="gesture-indicator" class="floating-indicator" style="display: none;">
+    <span class="indicator-dot" id="indicator-dot"></span>
+    <span id="indicator-text">DETECTED: -</span>
+  </div>
+
+  <!-- Glassmorphic Instructions Dialog Modal -->
+  <div id="info-modal" class="modal-overlay" style="display: flex;">
+    <div class="glass-modal">
+      <div class="modal-header">
+        <h2>Project prototype 1.341.26</h2>
+        <button id="close-btn" class="close-btn" title="Close">&times;</button>
+      </div>
+      <p class="developer-tag">created by DEV Faiaaazzz</p>
+      
+      <div class="modal-body">
+        <p class="modal-intro">
+          Move your hand to swirl particles. Perform gestures to morph them. Click any row below to simulate.
+        </p>
+        
+        <div class="setup-section">
+          <button id="start-btn" class="btn">⚡ Start Camera Tracking</button>
+          <div id="error-box" class="error-box" style="display: none;"></div>
+        </div>
+
+        <div class="emoji-instructions">
+          <div class="emoji-row" data-gesture="B">
+            <span class="emoji-icon">✋</span>
+            <span class="emoji-desc">text 1</span>
+          </div>
+          <div class="emoji-row" data-gesture="D">
+            <span class="emoji-icon">👆</span>
+            <span class="emoji-desc">text 2</span>
+          </div>
+          <div class="emoji-row" data-gesture="T">
+            <span class="emoji-icon">👍</span>
+            <span class="emoji-desc">text 3</span>
+          </div>
+          <div class="emoji-row" data-gesture="K">
+            <span class="emoji-icon">✌️</span>
+            <span class="emoji-desc">holograph 1</span>
+          </div>
+          <div class="emoji-row" data-gesture="L">
+            <span class="emoji-icon">🖐️</span>
+            <span class="emoji-desc">holograph 2</span>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <p>Requires camera access. Hover mouse to interact offline.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
